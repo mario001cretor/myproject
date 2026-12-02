@@ -28,7 +28,7 @@ function getTaskName($task_name) {
 }  
 //...priority 
 $questions = "null";
-$x = "low";
+$x = "low"; 
 $y = "medium";
 $m = "high";
 if ($questions <=5) {
