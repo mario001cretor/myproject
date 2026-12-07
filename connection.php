@@ -2,8 +2,8 @@
 
 $servername = "localhost";
 $username = "root";
-$password = "TreeMens001@";
-$dbname = "Study-sync";
+$password = "";
+$dbname = "Study_sync";
 
 // Create connection
 $conn = new mysqli($servername, $username, $password, $dbname);
