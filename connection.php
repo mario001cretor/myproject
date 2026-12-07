@@ -2,7 +2,7 @@
 
 $servername = "localhost";
 $username = "root";
-$password = "TreeMens001@";
+$password = "";
 $dbname = "Study_sync";
 
 // Create connection
