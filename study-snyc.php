@@ -1,5 +1,7 @@
-<?php;
+<?php 
 //...users section
+$username=$_GET['username'] ?? '';
+echo $username;
 $sql = "SELECT id, name FROM users";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
@@ -7,9 +9,11 @@ if ($result->num_rows > 0) {
         echo "id: " . $row["id"]. " - Name: " . $row["name"]."<br>";
         }
 } else { 
-    echo "register: 0 results";
+    echo "error: 0 results";
 }
 //...password section
+$password=$_GET['password'] ?? '';
+echo $password;
 $sql = "SELECT password FROM users";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
@@ -17,7 +21,7 @@ if ($result->num_rows > 0) {
         echo "password: " . $row["password"]."<br>";
         }
 } else { 
-    echo "register: 0 results";
+    echo "error: 0 results";
 }
 //...task section
 $sql = "SELECT * FROM tasks";
@@ -26,6 +30,7 @@ $input_type = array("text","PDF","image","zip","docx");
 function getTaskName($task_name) {
     return $task_name;
 }  
+echo getTaskName($task_name);
 //...priority 
 $questions = "null";
 $x = "low"; 
@@ -47,12 +52,14 @@ $input_type = array("text","date",);
 function getStartDate($start_date) {
     return $start_date;
 }
+echo getStartDate($start_date);
 $sql = "SELECT due_date FROM tasks";
 $result = $conn->query($sql);
 $input_type = array("text","date",);
 function getDueDate($due_date) {
     return $due_date;
 }
+echo getDueDate($due_date);
 //...status section
 $sql = "SELECT status FROM tasks";
 $result = $conn->query($sql);
@@ -68,4 +75,4 @@ if ($status == 0) {
     elseif ($status == 2 ) {
         echo $u;
     }
-?>
+?> 
