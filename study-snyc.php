@@ -1,5 +1,6 @@
 <?php 
 require 'test_db.php';
+header('Content-Type: application/json');
 //...users section
 $sql = "SELECT id, name FROM users";
 $result = $conn->query($sql);
@@ -72,4 +73,13 @@ if ($status == 0) {
     elseif ($status == 2 ) {
         echo $u;
     }
+//...send them to javascript as json
+echo json_encode([
+    'users' => $result->fetch_all(MYSQLI_ASSOC),
+    'passwords' => $result->fetch_all(MYSQLI_ASSOC),
+    'tasks' => $result->fetch_all(MYSQLI_ASSOC),
+    'start_dates' => $result->fetch_all(MYSQLI_ASSOC),
+    'due_dates' => $result->fetch_all(MYSQLI_ASSOC),
+    'statuses' => $result->fetch_all(MYSQLI_ASSOC)
+]);
 ?> 
