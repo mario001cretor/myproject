@@ -1,7 +1,6 @@
 <?php 
+require 'test_db.php';
 //...users section
-$username=$_GET['username'] ?? '';
-echo $username;
 $sql = "SELECT id, name FROM users";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
@@ -12,8 +11,6 @@ if ($result->num_rows > 0) {
     echo "error: 0 results";
 }
 //...password section
-$password=$_GET['password'] ?? '';
-echo $password;
 $sql = "SELECT password FROM users";
 $result = $conn->query($sql);
 if ($result->num_rows > 0) {
