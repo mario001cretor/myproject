@@ -29,28 +29,15 @@ function getTaskName($task_name) {
     return $task_name;
 }  
 echo getTaskName($task_name);
-//...priority 
-$questions = "null";
-$x = "low"; 
-$y = "medium";
-$m = "high";
-if ($questions <=5) {
-    echo $x;     
-}
-    elseif ($questions >=5 && $questions <=10) {
-    echo $y;
-}
-    elseif ($questions >=10 ) {
-        echo $m;
-    }
-    //...dates section
-$sql = "SELECT start_date FROM tasks";
+//...priority section
+$sql = "SELECT priority FROM tasks";
 $result = $conn->query($sql);
-$input_type = array("text","date",);
-function getStartDate($start_date) {
-    return $start_date;
+$input_type = array("text","low","medium","high");
+function getTaskType($task_type) {
+    return $task_type;
 }
-echo getStartDate($start_date);
+echo getTaskType($task_type);
+//...dates section
 $sql = "SELECT due_date FROM tasks";
 $result = $conn->query($sql);
 $input_type = array("text","date",);
@@ -61,18 +48,11 @@ echo getDueDate($due_date);
 //...status section
 $sql = "SELECT status FROM tasks";
 $result = $conn->query($sql);
-$s= "not started";
-$t= "in progress";
-$u= "completed";
-if ($status == 0) {
-    echo $s;     
+$input_type = array("text","completed","incomplete",);
+function getstatus($status) {
+    return $status;
 }
-    elseif ($status == 1) {
-    echo $t;
-}
-    elseif ($status == 2 ) {
-        echo $u;
-    }
+echo getstatus($status);
 //...send them to javascript as json
 echo json_encode([
     'users' => $result->fetch_all(MYSQLI_ASSOC),
